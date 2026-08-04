@@ -4,7 +4,7 @@ import os, sys, importlib.util
 import pcbnew
 
 SCR = os.path.dirname(os.path.abspath(__file__))
-PRJ = "/home/gnu2/claude_2/Lattice"
+PRJ = os.path.dirname(SCR)  # repo-roten (mappen ovanför tools/)
 spec = importlib.util.spec_from_file_location("gen", SCR + "/gen_lattice.py")
 gen = importlib.util.module_from_spec(spec); spec.loader.exec_module(gen)
 

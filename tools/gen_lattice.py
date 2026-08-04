@@ -5,7 +5,7 @@ footprints + nets (no routing)."""
 import json, re, uuid, os, subprocess, sys
 
 SCR = os.path.dirname(os.path.abspath(__file__))
-PRJ = "/home/gnu2/claude_2/Lattice"
+PRJ = os.path.dirname(SCR)  # repo-roten (mappen ovanför tools/)
 NS = uuid.UUID("12345678-1234-5678-1234-567812345678")
 ROOT = str(uuid.uuid5(NS, "root-sheet"))
 

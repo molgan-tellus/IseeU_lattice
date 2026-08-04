@@ -51,9 +51,8 @@ python3 tools/gen_pcb.py       # kräver pcbnew-python; skriver Lattice.kicad_pc
   handgjort skrivs över utan förvarning. Två giltiga arbetsflöden: ändra i
   skripten och regenerera, ELLER redigera i KiCad och behandla skripten som
   historik. Blanda inte.
-- **`PRJ` i båda skripten pekar på den gamla sökvägen `/home/gnu2/claude_2/Lattice`**
-  — uppdatera till repo-roten innan körning, annars skrivs utdata fel (eller
-  kraschar). Läsvägar (symbols.json) är relativa till skriptfilen och OK.
+- `PRJ` (utdatakatalogen) härleds från skriptets plats — repo-roten, mappen
+  ovanför `tools/`. Läsvägar (symbols.json) är relativa till skriptfilen.
 - Symboler extraheras ur `tools/symbols.json` (fördumpade KiCad-symboler) plus
   regex-parsning av systemets `/usr/share/kicad/symbols/`.
 
@@ -66,10 +65,8 @@ python3 tools/gen_pcb.py       # kräver pcbnew-python; skriver Lattice.kicad_pc
   bbox-centrumbaserad (SetPosition → rotera → Move-delta).
 - Schemapositioner måste snappas till 2,54 mm-raster (`snap()`), annars ger
   ERC massvis av `endpoint_off_grid`.
-- **`Lattice.pretty/` saknas i arbetsträdet** men refereras av `fp-lib-table`
-  och innehåller U1:s DIP-30-footprint. Den finns i
-  `Lattice-backups/Lattice-2026-08-04_153541.zip` och återskapas även av
-  gen_lattice.py. Packa upp eller regenerera innan footprint-redigering.
+- `Lattice.pretty/` (U1:s DIP-30-footprint) refereras av `fp-lib-table` och
+  återskapas av gen_lattice.py om den skulle saknas.
 
 ## Planerad mjukvarustruktur (finns inte ännu)
 
