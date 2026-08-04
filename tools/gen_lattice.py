@@ -41,6 +41,10 @@ def _pins_of(raw, base):
 _fb = _extract_raw("/usr/share/kicad/symbols/Device.kicad_sym", "FerriteBead")
 db["Device:FerriteBead"] = dict(lib="Device", name="FerriteBead", raw=_fb, parent_raw=None,
                                 parent=None, pins=_pins_of(_fb, "FerriteBead"), footprint="")
+for _lib, _base in [("Connector_Generic", "Conn_01x08"), ("Mechanical", "MountingHole")]:
+    _raw = _extract_raw(f"/usr/share/kicad/symbols/{_lib}.kicad_sym", _base)
+    db[f"{_lib}:{_base}"] = dict(lib=_lib, name=_base, raw=_raw, parent_raw=None,
+                                 parent=None, pins=_pins_of(_raw, _base), footprint="")
 
 def snap(v):
     return round(round(v / 2.54) * 2.54, 2)
@@ -143,7 +147,10 @@ F = {  # ref -> (lib_id, value, footprint, sch positions {unit:(x,y)})
  "SW1":("Switch:SW_Push","EN","Button_Switch_SMD:SW_SPST_PTS645",{1:(40,265)}),
  "SW2":("Switch:SW_Push","BOOT","Button_Switch_SMD:SW_SPST_PTS645",{1:(65,265)}),
  "SW3":("Switch:SW_Push","USER","Button_Switch_SMD:SW_SPST_PTS645",{1:(90,265)}),
+ "J7": ("Connector_Generic:Conn_01x08","FPGA-PROG","Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical",{1:(180,255)}),
 }
+for _i, _hp in enumerate([(530,45),(545,45),(560,45),(575,45)]):
+    F[f"H{_i+1}"] = ("Mechanical:MountingHole","M3","MountingHole:MountingHole_3.2mm_M3",{1:_hp})
 for ref, val, pos in [("R1","5k1",(55,100)),("R2","5k1",(75,100)),("R3","4k7",(440,150)),
     ("R4","4k7",(455,150)),("R5","10k",(470,150)),("R6","10k",(485,150)),("R7","10k",(40,240)),
     ("R8","470R",(150,125)),("R9","470R",(150,140)),("R10","470R",(405,140)),("R11","470R",(405,160)),
@@ -207,6 +214,8 @@ NETS = {
  "D3": {2:"LED3_A",1:"FPGA_LED0"},"D4":{2:"LED4_A",1:"FPGA_LED1"},
  "SW1":{1:"MCU_EN",2:"GND"},"SW2":{1:"MCU_BOOT",2:"GND"},"SW3":{1:"USER_BTN",2:"GND"},
  "X1": {1:"+3V3",2:"GND",3:"CLK_12M",4:"+3V3"},
+ "J7": {1:"+3V3",2:"GND",3:"FPGA_CRESET",4:"FPGA_CDONE",5:"SPI_SCK",6:"SPI_CS",
+        7:"SPI_MOSI",8:"SPI_MISO"},
 }
 for ref in CAPS:
     NETS.setdefault(ref, {1: {"C1":"+5V","C2":"+5V","C3":"+3V3","C4":"+3V3","C5":"+1V2",
@@ -224,6 +233,8 @@ TEXTS = [
  (240,150,"MCU laddar FPGA-bitstrom via SPI (CRAM) vid kallstart. Samma SPI-buss laser sedan handelse-FIFO. WAKE nivastyd tills FIFO tomd."),
  (430,290,"SD karddetekt anvands ej (DET -> GND)"),
  (250,35,"VPP_2V5 fran egen LDO (U7). VCCPLL matas fran +1V2, filtrera vid layout."),
+ (150,235,"J7: FPGA-prog/bring-up-header - extern SPI-programmerare laddar CRAM (hall U1 i reset)"),
+ (505,60,"4x M3 monteringshal i kortets horn"),
 ]
 
 LABEL_ANGLE = {0: 180, 90: 270, 180: 0, 270: 90}

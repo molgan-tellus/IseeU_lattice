@@ -10,7 +10,7 @@ ESP32-P4 → sparar bild + metadata på microSD.
 | `Lattice.kicad_pro/sch/pcb` | KiCad 9-projekt. Schema ERC-rent (0 fel, 0 varningar). Kort 80×50 mm med placerade footprints och tilldelade nät — **ej routat** |
 | `Lattice_Custom.kicad_sym` | Projektsymbol: ESP32-P4-modul (placeholder) |
 | `Lattice.pretty/` | Projektfootprint: DIP-30-placeholder för P4-modulen |
-| `Lattice_schema.pdf`, `Lattice_kort_topp.png` | Export för granskning |
+| `Lattice_schema.pdf`, `Lattice_kort_topp.png`, `Lattice_kort_3d.png` | Export för granskning |
 | `tools/` | Genereringsskript (skriver ÖVER sch/pcb om de körs igen) |
 
 ## Arkitektur
@@ -25,7 +25,9 @@ ESP32-P4 → sparar bild + metadata på microSD.
   R12–R16). Konfigurerar OV7670 via I²C (SCCB) vid boot, styr `CAM_PWDN`.
 - **U4 APS6404L** (8 MB QSPI-PSRAM) för större bildbuffert/bevisbilder.
 - **J2**: OV7670-modul på 2×9-hylsa. **J6**: PMOD (8 lediga FPGA-IO).
-  **J5**: UART-debug. Knappar: EN, BOOT, USER.
+  **J5**: UART-debug. **J7**: FPGA-prog/bring-up-header (konfig-SPI + CRESET/
+  CDONE) — extern SPI-programmerare kan ladda CRAM utan fungerande MCU-firmware.
+  Knappar: EN, BOOT, USER. 4× M3-monteringshål i hörnen.
 - Kraft: USB-C 5 V → AMS1117-3.3 → AP2112K-1.2 (FPGA-kärna) + AP2112K-2.5 (VPP).
 
 ## Medvetna placeholders — åtgärda före routing
@@ -35,4 +37,3 @@ ESP32-P4 → sparar bild + metadata på microSD.
 2. **J2-pinnordningen** varierar mellan OV7670-moduler — verifiera mot din.
 3. SD-karddetekt oanvänd (DET → GND). ESP32-P4 saknar radio — lägg till
    ESP32-C6 om trådlöst behövs senare.
-4. Monteringshål saknas ännu; läggs till före routing.

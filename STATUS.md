@@ -26,7 +26,8 @@ bevisbild + metadata på microSD. Tänkt för batteridrivet fältbruk
 
 **Inte gjort ännu:**
 
-- Routing, monteringshål, tillverkningsfiler.
+- Routing, tillverkningsfiler. (Monteringshål H1–H4 och FPGA-prog-headern J7
+  tillkom 2026-08-04; nätlistan är nu 258 pinnkopplingar, 65 footprints.)
 - All mjukvara: träningspipeline för logiknätet, FPGA-gateware (Verilog),
   MCU-firmware.
 

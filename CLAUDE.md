@@ -18,10 +18,11 @@ Läs alltid `STATUS.md` (människoläsbar status), `README.md` (arkitektur/filli
 och `CLAUDE_HANDOFF.md` (detaljerade arbetsanteckningar, pinnval, gotchas) vid
 sessionsstart — de är projektets faktiska dokumentation och hålls uppdaterade.
 
-**Läge:** schema ERC-rent, 80×50 mm-kort med 60 placerade footprints och satta
-nät — **ej routat**. Routing blockeras av öppna beslut (se STATUS.md): val av
-ESP32-P4-modul (U1 är en påhittad DIP-30-placeholder), verifiering av
-J2/OV7670-pinnordning, batteridrift ja/nej, monteringshål saknas.
+**Läge:** schema ERC-rent, 80×50 mm-kort med 65 placerade footprints och satta
+nät — **ej routat**. Monteringshål (H1–H4) och FPGA-prog-header (J7) finns.
+Routing blockeras av öppna beslut (se STATUS.md): val av ESP32-P4-modul (U1 är
+en påhittad DIP-30-placeholder), verifiering av J2/OV7670-pinnordning,
+batteridrift ja/nej.
 
 ## Kommandon
 
